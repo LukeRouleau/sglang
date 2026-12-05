@@ -246,6 +246,7 @@ class TestPrefillGraphRankBarrierBreaks(CustomTestCase):
         runner.backend = SimpleNamespace(replay_session=nullcontext)
         runner.model_runner = SimpleNamespace(model=SimpleNamespace())
         forward_batch = SimpleNamespace(
+            forward_mode=ForwardMode.EXTEND,
             lora_ids=None,
             moe_num_token_non_padded=lambda: None,
             moe_dp_real_rows=lambda: None,
